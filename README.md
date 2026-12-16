@@ -1,39 +1,90 @@
-# Robô de entrada de notas fiscais (RPA)
+# 🤖 Robô de Entrada de Notas Fiscais (RPA)
 
-Automação feita com **Rocketbot, Python e PostgreSQL** que dá entrada em notas fiscais (XML) no estoque e envia um resumo por email.
+Automação desenvolvida com **Rocketbot Studio, Python e PostgreSQL** para realizar a entrada de notas fiscais (XML) no estoque e enviar automaticamente um resumo por e-mail.
 
-## O que o robô faz
+## ⚙️ O que o robô faz
 
-1. Lê todos os XMLs de uma pasta
-2. Grava fornecedor, nota, produtos, itens e estoque no banco
-3. Recusa nota repetida ou com informação faltando
-4. Move cada arquivo para `processadas` ou `com_erro`
-5. Envia um resumo por email
+1. Lê todos os arquivos XML de uma pasta.
+2. Grava fornecedores, notas, produtos, itens e estoque no PostgreSQL.
+3. Identifica e recusa notas duplicadas ou com informações obrigatórias ausentes.
+4. Move os arquivos para as pastas `processadas` ou `com_erro`.
+5. Envia um resumo da execução por e-mail.
 
-## Requisitos
+## 📸 Demonstração do projeto
+
+### 1. Banco de dados PostgreSQL
+
+Registro das informações das notas fiscais no banco de dados.
+
+![Banco de dados PostgreSQL](assets/01-postgresql.png)
+
+### 2. Automação no Rocketbot Studio
+
+Fluxo de automação responsável pelo processamento das notas fiscais e envio do relatório.
+
+![Robô no Rocketbot Studio](assets/02-rocketbot.png)
+
+### 3. E-mail automático com o resumo
+
+Relatório enviado automaticamente após a execução do robô.
+
+![E-mail com o resumo](assets/03-email-resumo.png)
+
+## 🛠️ Tecnologias utilizadas
+
+- **Rocketbot Studio:** desenvolvimento e execução da automação RPA.
+- **Python 3:** processamento e validação dos arquivos XML.
+- **PostgreSQL:** armazenamento das informações.
+- **pg8000:** conexão entre Python e PostgreSQL.
+- **Gmail SMTP:** envio automático do relatório.
+
+## 📋 Requisitos
 
 - Windows
-- Rocketbot
+- Rocketbot Studio
 - PostgreSQL
-- Python 3 com a biblioteca pg8000: `py -m pip install pg8000`
-- Uma conta Gmail com senha de app
+- Python 3
+- Biblioteca pg8000
+- Conta Gmail com senha de aplicativo.
 
-## Como configurar
+Instalação da biblioteca:
 
-1. Crie o banco `estoque_notas` e rode o `criar_banco.sql`.
-2. Salve o `gravar_nota.py` em `C:\Users\Public` e preencha `SENHA` com a senha do seu PostgreSQL.
-3. Importe o arquivo JSON do robô no Rocketbot.
-4. No comando 1, preencha `PASTA` com o caminho da pasta das notas.
-5. No comando 2, preencha **Usuário** (seu email) e **Senha** (senha de app).
-6. No comando 3, preencha **Para** com o email que vai receber o resumo.
-7. Confira se existe a variável `msg_gravacao` e execute.
+```bash
+py -m pip install pg8000
+```
 
-## Teste
+## 🚀 Como configurar
 
-As 10 notas deste repositório são **fictícias**: 8 corretas, 1 repetida e 1 sem o valor total. O resultado esperado, com o banco vazio, é:
+1. Crie o banco de dados `estoque_notas` e execute o arquivo `criar_banco.sql`.
+2. Configure a conexão com o PostgreSQL no arquivo `gravar_nota.py`.
+3. Importe o arquivo JSON do robô no Rocketbot Studio.
+4. No comando 1, informe o caminho da pasta onde estão os XMLs.
+5. No comando 2, configure o usuário e a senha de aplicativo do Gmail.
+6. No comando 3, informe o e-mail que receberá o resumo.
+7. Confira se existe a variável `msg_gravacao` e execute o robô.
 
-`Processadas: 8 | Com erro: 2`
+**Segurança:** nunca publique senhas reais, credenciais ou dados de clientes no GitHub.
 
-## Autor
+## 🧪 Teste realizado
 
-Victor Hugo, estudante de Análise e Desenvolvimento de Sistemas.
+Foram utilizadas 10 notas fiscais fictícias:
+
+- 8 notas corretas.
+- 1 nota duplicada.
+- 1 nota sem o valor total.
+
+**Resultado esperado com o banco vazio:**
+
+| Resultado | Quantidade |
+|---|---:|
+| Processadas com sucesso | 8 |
+| Com erro | 2 |
+| Total | 10 |
+
+## 👨‍💻 Autor
+
+**Victor Hugo**
+
+Estudante de Análise e Desenvolvimento de Sistemas.
+
+Desenvolvedor RPA em formação.
