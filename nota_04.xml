@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe"><infNFe>
+<ide><nNF>2004</nNF><dhEmi>2026-12-04T10:00:00-03:00</dhEmi></ide>
+<emit><CNPJ>11111111000111</CNPJ><xNome>Distribuidora Ficticia Alfa</xNome></emit>
+<det nItem="1"><prod><cProd>FA007</cProd><xProd>Filtro de ar Mahle</xProd><qCom>15</qCom><vUnCom>31.75</vUnCom></prod></det>
+<det nItem="2"><prod><cProd>FT001</cProd><xProd>Filtro de oleo Tecfil</xProd><qCom>10</qCom><vUnCom>18.50</vUnCom></prod></det>
+<det nItem="3"><prod><cProd>CD005</cProd><xProd>Correia dentada Gates</xProd><qCom>8</qCom><vUnCom>46.30</vUnCom></prod></det>
+<total><ICMSTot><vNF>1031.65</vNF></ICMSTot></total>
+</infNFe></NFe>

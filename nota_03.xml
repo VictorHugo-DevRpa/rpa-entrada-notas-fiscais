@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe"><infNFe>
+<ide><nNF>2003</nNF><dhEmi>2026-12-03T10:00:00-03:00</dhEmi></ide>
+<emit><CNPJ>33333333000133</CNPJ><xNome>Pecas Ficticias Gama</xNome></emit>
+<det nItem="1"><prod><cProd>BA006</cProd><xProd>Bateria 60Ah Moura</xProd><qCom>5</qCom><vUnCom>345.00</vUnCom></prod></det>
+<total><ICMSTot><vNF>1725.00</vNF></ICMSTot></total>
+</infNFe></NFe>
