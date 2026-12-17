@@ -14,15 +14,15 @@ Automação feita com **Rocketbot, Python e PostgreSQL** que dá entrada em nota
 
 ### 1. Banco de dados PostgreSQL
 
-![Banco de dados PostgreSQL](assets/01-postgresql.png)
+![Banco de dados PostgreSQL](01-postgresql.png)
 
 ### 2. Robô no Rocketbot Studio
 
-![Fluxo do robô no Rocketbot](assets/02-rocketbot.png)
+![Robô no Rocketbot Studio](02-rocketbot.png)
 
 ### 3. E-mail automático com o resumo
 
-![E-mail com resumo](assets/03-email-resumo.png)
+![E-mail com resumo](03-email-resumo.png)
 
 ## Tecnologias utilizadas
 
@@ -40,20 +40,18 @@ Automação feita com **Rocketbot, Python e PostgreSQL** que dá entrada em nota
 - PostgreSQL
 - Python 3 com a biblioteca pg8000:
 
-```bash
-py -m pip install pg8000
-```
+`py -m pip install pg8000`
 
-- Uma conta Gmail com senha de app.
+- Conta Gmail com senha de app.
 
 ## Como configurar
 
-1. Crie o banco `estoque_notas` e execute o arquivo `criar_banco.sql`.
-2. Salve o arquivo `gravar_nota.py` em `C:\Users\Public` e configure a senha do PostgreSQL.
+1. Crie o banco `estoque_notas` e execute `criar_banco.sql`.
+2. Configure a senha do PostgreSQL no arquivo `gravar_nota.py`.
 3. Importe o arquivo JSON do robô no Rocketbot.
-4. Configure o caminho da pasta onde estão as notas XML.
+4. Configure a pasta das notas XML.
 5. Configure o e-mail e a senha de app.
-6. Informe o e-mail que receberá o resumo.
+6. Informe o destinatário do resumo.
 7. Execute o robô.
 
 ## Teste
@@ -64,7 +62,7 @@ As 10 notas deste repositório são fictícias:
 - 1 nota repetida.
 - 1 nota sem o valor total.
 
-Resultado esperado, com o banco vazio:
+**Resultado esperado:**
 
 `Processadas: 8 | Com erro: 2`
 
